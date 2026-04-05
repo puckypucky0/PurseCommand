@@ -1,0 +1,79 @@
+purse:
+  # CAUTION! Changing this is not recommended. Players may spam withdraw command to spawn too much gold ingot entities and cause lag.
+  # -1 if you want to take risks and disable.
+  max-withdraw-amount: 256
+
+  # An inventory can hold a maximum of 2304 gold. Don't lower this value for QoL.
+  # -1 if you want to disable.
+  max-deposit-amount: 2306
+
+  # This will prevent players from withdrawing any amount of gold when their inventory can't take that much. So you could ignore the caution above if you set this to true.
+  # If false, leftover gold will be dropped.
+  prevent-withdrawal-when-inventory-full: true
+
+# Subcommands like /purse withdraw, /purse balance, /purse deposit
+subcommands:
+  withdraw: "withdraw" # To withdraw gold
+  deposit: "deposit" # To deposit gold
+  balance: "balance" # To see balance
+  reload: "reload" # To reload the configuration
+
+# Permissions for subcommands
+permissions:
+  withdraw: "purse.withdraw"
+  deposit: "purse.deposit"
+  balance: "purse.balance"
+  reload: "purse.reload"
+# Tab-complete added in 1.13, and it means when you write a command down the chat, the game will suggest you some possible arguments.
+# For example, if you write / the game will suggest you some available commands.
+# Should the game suggest the player these subcommands when they write /purse?
+# This option will also add extra suggestions; <suggested>
+tab-complete:
+  withdraw:
+    # Suggests the maximum withdrawable amount based on available inventory space
+    enabled: true
+  deposit:
+    # Suggests the maximum depositable amount based on gold in inventory
+    enabled: true
+  balance:
+    enabled: true
+
+messages:
+  prefix: "<gray>[<gold>Purse</gold>]</gray>"
+
+  # Subcommand usage errors
+
+  # Placeholder order: <withdraw>, <deposit>, <balance>.
+  no-subcommand: "You must specify a subcommand: <white>%s</white>, <white>%s</white> or <white>%s</white>."
+  no-permission: "You don't have permission(s) to use this command."
+  unknown-subcommand: "Unknown subcommand. Use: <white>%s</white>, <white>%s</white> or <white>%s</white>."
+  console-not-allowed: "This command can only be used by players."
+
+  # <withdraw>
+  withdraw-invalid-amount: "Invalid amount. Please enter a valid <white>number</white>."
+  withdraw-too-much: "You cannot withdraw more than <yellow>%s</yellow> at once."
+  # Append message to withdraw-too-much-bankrupt when the player reaches the max withdraw amount, and they don't have that much gold in their purse.
+  withdraw-too-much-bankrupt: " You don't have that much anyway."
+  withdraw-bankrupt: "Withdrawing this amount would leave you <dark_red>bankrupt</dark_red>."
+  withdraw-success: "You withdrew <yellow>%s gold</yellow> from your purse. Remaining: <yellow>%s gold</yellow>."
+  # Append message to withdraw-success when some gold ingots were dropped.
+  withdraw-success-leftover: " <white>%s gold</white> didn't fit in your inventory and was <red>dropped</red>."
+  withdraw-inventory-full: "The server is not letting you withdraw amounts of gold that couldn't fit in your inventory."
+
+  # <deposit>
+  deposit-invalid-amount: "Invalid amount. Please enter a valid <white>number</white>."
+  deposit-too-much: "You cannot deposit more than <yellow>%s</yellow> at once."
+  deposit-zero: "You don't have any gold to deposit."
+  deposit-not-enough: "You don't have enough gold. You can deposit at most <white>%s gold</white>."
+  deposit-success: "You deposited <yellow>%s gold</yellow> into your purse. New balance: <yellow>%s gold</yellow>."
+
+  # balance
+  balance: "Your purse contains <yellow>%s gold</yellow>."
+
+  # reload
+  reload-success: "Configuration reloaded <green>successfully."
+  reload-error-message: "One or more (%s) unexpected configuration error(s) occurred. Listed below: \n"
+  reload-error-entry: "<yellow>•</yellow> <red>%s\n"
+
+  reload-error-max-withdraw-amount: "Maximum withdraw amount could not be lower than -1. Defaulting it to 256."
+  reload-error-max-deposit-amount: "Maximum deposit amount could not be lower than -1. Defaulting it to 2304."

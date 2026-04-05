@@ -1,0 +1,10 @@
+name: BasicPurseCommand
+version: '1.0.0'
+main: me.puckypucky.BasicPurseCommand
+softdepend:
+  - Vault
+api-version: '1.20'
+commands:
+  purse:
+    description: Manage your purse.
+    permission: purse.use
